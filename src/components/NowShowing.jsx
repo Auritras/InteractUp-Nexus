@@ -2,8 +2,8 @@ import { NOW_SHOWING } from '../data'
 
 export default function NowShowing() {
   return (
-    <section id="now-showing" className="px-4 py-24 sm:px-10" aria-labelledby="now-title">
-      <div className="mx-auto max-w-6xl">
+    <section id="now-showing" className="px-4 py-24 sm:px-8" aria-labelledby="now-title">
+      <div className="mx-auto max-w-7xl">
         <h2 id="now-title" className="display text-6xl font-black sm:text-7xl">What's on</h2>
         <p className="mt-4 max-w-lg text-chalk/75">Open right now. All free, all friendly, no experience needed.</p>
 

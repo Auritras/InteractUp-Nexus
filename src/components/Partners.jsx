@@ -39,8 +39,8 @@ export default function Partners({ audience }) {
   const field = 'w-full rounded-xl border border-chalk/20 bg-stage px-4 py-3 text-chalk placeholder:text-chalk/40 focus:border-lime focus:outline-none'
 
   return (
-    <section id="partner" className="px-4 py-24 sm:px-10" aria-labelledby="partner-title">
-      <div className="mx-auto max-w-6xl">
+    <section id="partner" className="px-4 py-24 sm:px-8" aria-labelledby="partner-title">
+      <div className="mx-auto max-w-7xl">
         <h2 id="partner-title" className="display text-6xl font-black sm:text-7xl">Partner with us</h2>
 
         <div role="tablist" aria-label="Partner type" className="mt-8 inline-flex rounded-full border border-chalk/20 p-1">

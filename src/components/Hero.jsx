@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { LINKS } from '../data'
+import { href } from '../router'
 
 // Keep animations on wall-clock time so a slow device never leaves the curtains half-closed.
 gsap.ticker.lagSmoothing(0)
@@ -55,7 +56,7 @@ export default function Hero() {
     <section
       ref={stage}
       id="top"
-      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-4 pb-16 pt-28 sm:px-10 sm:pb-20"
+      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-4 pb-16 pt-36 sm:px-8 sm:pb-20"
       style={{ '--x': 50, '--y': 38, '--r': '0vmax' }}
     >
       {/* Light cone on the floor */}
@@ -67,7 +68,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-6xl">
+      <div className="relative mx-auto w-full max-w-7xl">
         <h1 className="display relative text-[clamp(3.4rem,11vw,9.5rem)] font-black">
           {/* Unlit copy */}
           <span className="block text-stage-3" aria-hidden>
@@ -88,7 +89,7 @@ export default function Hero() {
             across 45+ colleges, learning to speak up, find their people and build things together.
           </p>
           <div data-hero-fade className="flex flex-wrap gap-3">
-            <a href="#stage-test" className="btn btn-light">Take the 30-second stage test</a>
+            <a href={href('booth')} className="btn btn-light">Try the 30-second speaker booth</a>
             <a href={LINKS.community} target="_blank" rel="noreferrer" className="btn btn-ghost">Join on WhatsApp</a>
           </div>
         </div>

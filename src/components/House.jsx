@@ -35,8 +35,8 @@ export default function House() {
   }, [])
 
   return (
-    <section id="house" className="bg-stage-2 px-4 py-24 sm:px-10" aria-labelledby="house-title">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+    <section id="house" className="bg-stage-2 px-4 py-24 sm:px-8" aria-labelledby="house-title">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div>
           <h2 id="house-title" className="display text-6xl font-black sm:text-7xl">A full house</h2>
           <p className="mt-4 max-w-md text-chalk/75">

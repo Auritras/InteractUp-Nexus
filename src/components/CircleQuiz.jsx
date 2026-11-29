@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { INITIATIVES, QUIZ } from '../data'
 
-export default function CircleQuiz() {
+export default function CircleQuiz({ bare }) {
   const [answers, setAnswers] = useState([])
   const [browse, setBrowse] = useState(false)
   const step = answers.length
@@ -19,15 +19,17 @@ export default function CircleQuiz() {
   const [best, ...rest] = ranked
 
   return (
-    <section id="circles" className="px-4 py-24 sm:px-10" aria-labelledby="circles-title">
-      <div className="mx-auto max-w-6xl">
+    <section id="circles" className={`px-4 sm:px-8 ${bare ? 'pb-16' : 'py-24'}`} aria-label="Find your circle">
+      <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="circles-title" className="display text-6xl font-black sm:text-7xl">Find your circle</h2>
-            <p className="mt-4 max-w-lg text-chalk/75">
-              InteractUp runs {INITIATIVES.length} different groups. Four questions, and we'll point you to the one that fits.
-            </p>
-          </div>
+          {bare ? <span /> : (
+            <div>
+              <h2 className="display text-6xl font-black sm:text-7xl">Find your circle</h2>
+              <p className="mt-4 max-w-lg text-chalk/75">
+                InteractUp runs {INITIATIVES.length} different groups. Four questions, and we'll point you to the one that fits.
+              </p>
+            </div>
+          )}
           <button className="text-sm text-lime underline underline-offset-4" onClick={() => setBrowse(!browse)} aria-expanded={browse}>
             {browse ? 'Back to the quiz' : 'Skip the quiz and see every group'}
           </button>

@@ -1,50 +1,46 @@
-import { useEffect, useState } from 'react'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Audience from './components/Audience'
-import StageTest from './components/StageTest'
-import CircleQuiz from './components/CircleQuiz'
-import NowShowing from './components/NowShowing'
-import House from './components/House'
-import Partners from './components/Partners'
+import { useEffect } from 'react'
+import Header from './components/Header'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import Immersion from './pages/Immersion'
+import Booth from './pages/Booth'
+import Gallery from './pages/Gallery'
+import Streak from './pages/Streak'
+import { Announcements, Circles, Committee, Impact, Nutrients, Startup } from './pages/Simple'
+import { TABS } from './content'
+import { useRoute } from './router'
 
-// Section order per audience: lead with what each visitor came for.
-const ORDER = {
-  student: ['stage', 'circles', 'now', 'house', 'partner'],
-  college: ['house', 'partner', 'now', 'stage', 'circles'],
-  brand: ['house', 'partner', 'stage', 'now', 'circles'],
-}
-
-const getAudience = () => {
-  try { return localStorage.getItem('iu-audience') || 'student' } catch { return 'student' }
+const PAGES = {
+  home: Home,
+  immersion: Immersion,
+  booth: Booth,
+  gallery: Gallery,
+  streak: Streak,
+  circles: Circles,
+  announcements: Announcements,
+  committee: Committee,
+  startup: Startup,
+  nutrients: Nutrients,
+  impact: Impact,
 }
 
 export default function App() {
-  const [audience, setAudience] = useState(getAudience)
+  const route = useRoute()
+  const Page = PAGES[route]
 
   useEffect(() => {
-    try { localStorage.setItem('iu-audience', audience) } catch { /* storage blocked */ }
-  }, [audience])
-
-  const sections = {
-    stage: <StageTest key="stage" />,
-    circles: <CircleQuiz key="circles" />,
-    now: <NowShowing key="now" />,
-    house: <House key="house" />,
-    partner: <Partners key={`partner-${audience}`} audience={audience} />,
-  }
+    const t = TABS.find((x) => x.id === route)
+    document.title = route === 'home' ? 'InteractUp — Take the stage' : `${t.label} — InteractUp`
+  }, [route])
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-stage">
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-stage">
         Skip to content
       </a>
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Audience value={audience} onChange={setAudience} />
-        {ORDER[audience].map((id) => sections[id])}
+      <Header route={route} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Page key={route} />
       </main>
       <Footer />
     </>
