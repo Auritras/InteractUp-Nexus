@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stage: #1c1422;
+  --color-stage-2: #261b2d;
+  --color-stage-3: #33263b;
+  --color-velvet: #8c1c2c;
+  --color-velvet-deep: #5a0f1b;
+  --color-lime: #ffe6a0;
+  --color-brass: #c8a14e;
+  --color-chalk: #f4eee4;
+  --color-ash: #a89bb0;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-stage);
+  color: var(--color-chalk);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-stage);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.display {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+/* Curtain fabric: vertical folds */
+.curtain {
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, 0.35) 0px,
+      rgba(255, 255, 255, 0.06) 22px,
+      rgba(0, 0, 0, 0.25) 44px,
+      rgba(0, 0, 0, 0.45) 60px),
+    linear-gradient(180deg, var(--color-velvet) 0%, var(--color-velvet-deep) 100%);
+}
+
+/* Ticket stub with punched notches on both sides */
+.ticket {
+  --notch: 14px;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 150ms, color 150ms, transform 150ms;
+}
+.btn:active { transform: scale(0.98); }
+.btn-light { background: var(--color-lime); color: var(--color-stage); }
+.btn-light:hover { background: #fff3cc; }
+.btn-ghost { border: 1px solid rgba(244, 238, 228, 0.35); color: var(--color-chalk); }
+.btn-ghost:hover { border-color: var(--color-lime); color: var(--color-lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
