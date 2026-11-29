@@ -1,5 +1,7 @@
 # InteractUp — Take the Stage
 
+**Live site: https://interactup-nexus.vercel.app**
+
 A reimagined website for [InteractUp](https://www.interactup.in), built for the InteractUp Nexus National Hackathon (Round 1: Website Reimagination Challenge).
 
 InteractUp helps young people get past stage fear, so the site is built like a theatre: the curtain opens, a spotlight follows you, and you can step on stage yourself.
